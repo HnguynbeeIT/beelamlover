@@ -2,7 +2,7 @@ let START_DATE = new Date();
 let currentUser = '';
 const socket = io();
 
-// Tính cung hoàng đạo
+// 1. Tính cung hoàng đạo
 function getZodiac(dateStr) {
     if (!dateStr) return "Chưa có TT";
     const d = new Date(dateStr), day = d.getDate(), month = d.getMonth() + 1;
@@ -20,7 +20,7 @@ function getZodiac(dateStr) {
     return "Song Ngư ♓";
 }
 
-// Tính tuổi chuẩn xác theo Năm
+// 2. Tính tuổi chuẩn xác
 function getAgeString(dateStr) {
     if (!dateStr) return "Chưa có TT";
     const birthDate = new Date(dateStr);
@@ -31,7 +31,7 @@ function getAgeString(dateStr) {
     return `${age} tuổi`;
 }
 
-// Đăng nhập & Tự động đăng nhập
+// 3. Đăng nhập và Tự động đăng nhập
 async function fetchStartDate() {
     const res = await fetch('/api/settings/start-date');
     const data = await res.json();
@@ -71,7 +71,7 @@ async function login() {
     }
 }
 
-// Kiểm tra khi mở web xem đã từng lưu chưa
+// Tự động kiểm tra lúc mở web
 window.onload = () => {
     const savedUser = localStorage.getItem('love_user');
     const savedPass = localStorage.getItem('love_pass');
@@ -82,7 +82,7 @@ window.onload = () => {
     }
 };
 
-// Đếm ngày & Tải dữ liệu cặp đôi
+// 4. Các hàm đếm ngày, load thông tin
 function updateCounter() {
     const diff = Math.floor(Math.abs(new Date() - START_DATE) / (1000 * 60 * 60 * 24));
     document.getElementById('days-count').innerText = diff;
@@ -102,7 +102,6 @@ async function loadCouple() {
     `).join('<div class="heart-icon">❤️</div>');
 }
 
-// Lịch kỷ niệm
 async function loadEvents() {
     const res = await fetch('/api/events');
     const events = await res.json();
@@ -121,7 +120,7 @@ async function addEvent() {
     loadEvents();
 }
 
-// Modal Cài đặt
+// 5. Cài đặt & Thay đổi ngày yêu
 function showSettings() { document.getElementById('settings-modal').style.display = 'flex'; }
 function closeSettings() { document.getElementById('settings-modal').style.display = 'none'; }
 
@@ -132,13 +131,16 @@ async function saveProfile() {
     let avatarUrl = '';
 
     if (startDate) await fetch('/api/settings/start-date', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ startDate }) });
+    
     if (fileInput.files.length > 0) {
         const formData = new FormData();
         formData.append('avatarFile', fileInput.files[0]);
         const uploadRes = await fetch('/api/upload-avatar', { method: 'POST', body: formData });
         const uploadData = await uploadRes.json();
+        // Lấy link trả về từ ImgBB
         if (uploadData.success) avatarUrl = uploadData.url;
     }
+    
     await fetch('/api/update-profile', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ username: currentUser, avatar: avatarUrl, birthday: birthday }) });
 
     loadCouple();
@@ -146,7 +148,6 @@ async function saveProfile() {
     fileInput.value = '';
 }
 
-// Nút sửa ngày yêu bằng icon ✏️
 function toggleDatePicker() {
     const container = document.getElementById('date-picker-container');
     container.style.display = container.style.display === 'none' ? 'flex' : 'none';
@@ -161,7 +162,6 @@ async function saveDirectDate() {
     toggleDatePicker(); 
 }
 
-// Đồng bộ socket khi người kia sửa ngày
 socket.on('update start date', (newDate) => {
     START_DATE = new Date(newDate);
     if(document.getElementById('set-start-date')) document.getElementById('set-start-date').value = newDate;
@@ -169,7 +169,7 @@ socket.on('update start date', (newDate) => {
     updateCounter(); 
 });
 
-// Nhắn tin & Giờ giấc
+// 6. Nhắn tin (Hiển thị giờ y hệt Messenger)
 function appendMessage(msg) {
     const li = document.createElement('li');
     let timeStr = "";
@@ -183,6 +183,8 @@ function appendMessage(msg) {
     li.innerHTML = `<b>${msg.user}</b> <br> ${msg.text} <div class="msg-time">${timeStr}</div>`;
     li.className = msg.user === currentUser ? 'me' : 'other';
     document.getElementById('messages').appendChild(li);
+    
+    // Tự động cuộn xuống tin nhắn mới nhất
     const box = document.getElementById('messages');
     box.scrollTop = box.scrollHeight;
 }
