@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+body { background: linear-gradient(135deg, #ffe6fa 0%, #ffd3e1 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #4a4a4a; }
+
+#login-container { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 40px; border-radius: 24px; text-align: center; box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15); border: 1px solid rgba(255, 255, 255, 0.6); width: 90%; max-width: 400px; }
+#login-container h2 { color: #ff4d6d; margin-bottom: 20px; font-weight: 800; }
+#login-msg { color: #ff4d6d; font-weight: 800; margin-top: 10px; font-size: 14px; }
+
+#app-container { width: 95%; max-width: 950px; padding: 30px 0; }
+.header-section { text-align: center; margin-bottom: 20px; }
+
+/* Số ngày yêu */
+#days-count { font-size: 110px; font-weight: 900; background: -webkit-linear-gradient(45deg, #ff4d6d, #ff758c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; text-shadow: 0px 10px 20px rgba(255, 77, 109, 0.2); }
+.header-section p { font-size: 18px; font-weight: 600; color: #ff4d6d; margin-top: 10px; letter-spacing: 1px; }
+
+/* Khung nội dung */
+.couple-section, .chat-box, .calendar-box { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(15px); border-radius: 24px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.08); border: 1px solid rgba(255, 255, 255, 0.8); padding: 25px; }
+.couple-section { display: flex; justify-content: center; align-items: center; margin-bottom: 25px; }
+.person { text-align: center; width: 160px; }
+.avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 0 20px rgba(255, 77, 109, 0.3); transition: transform 0.3s ease; }
+.avatar:hover { transform: scale(1.05); }
+.person h4 { margin: 15px 0 5px 0; font-size: 20px; font-weight: 800; color: #333; }
+.person p { margin: 0; font-size: 14px; font-weight: 600; color: #ff4d6d; }
+.person small { font-size: 13px; color: #888; }
+.heart-icon { font-size: 45px; margin: 0 35px; filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.4)); animation: heartbeat 1.2s infinite ease-in-out; }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+
+.main-content { display: grid; grid-template-columns: 1fr 320px; gap: 25px; }
+
+/* Khung Chat */
+.chat-box { display: flex; flex-direction: column; height: 500px; }
+#messages { flex: 1; overflow-y: auto; list-style: none; padding: 10px 5px; display: flex; flex-direction: column; }
+#messages li { margin-bottom: 15px; padding: 12px 18px; border-radius: 20px; max-width: 75%; line-height: 1.5; word-wrap: break-word; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 15px; }
+#messages li b { font-size: 12px; opacity: 0.7; display: block; margin-bottom: 4px; font-weight: 800; }
+.me { background: linear-gradient(135deg, #ff4d6d 0%, #ff758c 100%); color: white; align-self: flex-end; border-bottom-right-radius: 4px !important; }
+.other { background: #ffffff; color: #333; border: 1px solid #f0f0f0; align-self: flex-start; border-bottom-left-radius: 4px !important; }
+
+/* Chữ hiển thị giờ */
+.msg-time { font-size: 11px; margin-top: 6px; text-align: right; font-weight: 600; }
+.me .msg-time { color: rgba(255, 255, 255, 0.8); }
+.other .msg-time { color: #999; }
+
+/* Lịch */
+.calendar-box h3 { margin-top: 0; text-align: center; color: #ff4d6d; font-weight: 800; margin-bottom: 15px;}
+#event-list { padding: 0; list-style: none; font-size: 15px; max-height: 250px; overflow-y: auto; }
+#event-list li { padding: 12px 0; border-bottom: 1px dashed #ffd3e1; color: #444; }
+
+/* Form Elements */
+input { padding: 12px 15px; margin: 8px 0; border-radius: 12px; border: 2px solid #f0f0f0; width: 100%; outline: none; font-size: 15px; background: rgba(255, 255, 255, 0.9); transition: all 0.3s; }
+input:focus { border-color: #ff4d6d; box-shadow: 0 0 10px rgba(255, 77, 109, 0.1); }
+button { padding: 14px; width: 100%; border: none; background: linear-gradient(135deg, #ff4d6d 0%, #ff758c 100%); color: white; border-radius: 12px; cursor: pointer; font-weight: 800; font-size: 16px; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3); transition: all 0.3s ease; }
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); }
+
+#chat-form { display: flex; margin-top: 15px; gap: 10px; align-items: center;}
+#chat-form input { margin: 0; border-radius: 20px; background: #f9f9f9; }
+#chat-form button { width: 80px; border-radius: 20px; padding: 12px; }
+
+/* Modal */
+.modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: white; padding: 35px; border-radius: 24px; display: flex; flex-direction: column; width: 90%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.modal-content h3 { margin-top: 0; text-align: center; font-weight: 800; color: #ff4d6d; margin-bottom: 20px;}
+.modal-content label { margin-top: 15px; font-weight: 700; font-size: 14px; color: #555; }
+
+/* =========================================
+   TỐI ƯU HÓA CHO ĐIỆN THOẠI (RESPONSIVE)
+========================================= */
+@media (max-width: 768px) { 
+    .main-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    #app-container { padding: 15px 0; }
+    .couple-section, .chat-box, .calendar-box { padding: 15px; border-radius: 18px; }
+    
+    #days-count { font-size: 75px; }
+    .header-section p { font-size: 16px; }
+
+    .couple-section { gap: 5px; }
+    .person { width: auto; flex: 1; }
+    .avatar { width: 75px; height: 75px; border-width: 3px; }
+    .heart-icon { font-size: 30px; margin: 0 5px; }
+    .person h4 { font-size: 16px; margin-top: 10px; }
+    .person p { font-size: 12px; }
+    .person small { font-size: 11px; }
+
+    .chat-box { height: 400px; }
+    #chat-form button { width: auto; padding: 12px 18px; font-size: 14px; }
+    
+    #login-container { padding: 25px; width: 92%; border-radius: 18px; }
+    .modal-content { padding: 25px; width: 95%; border-radius: 18px; }
+    
+    input { font-size: 14px; padding: 10px 12px; }
+    button { font-size: 15px; padding: 12px; }
+}
