@@ -9,7 +9,7 @@ app.use(express.static('public'));
 app.use(express.json());
 
 const pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:npg_iwKQJ4LXufp2@ep-winter-mountain-ait89gth.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require',
+    connectionString: 'postgresql://neondb_owner:npg_iwKQJ4LXufp2@ep-winter-mountain-ait89gth.c-4.us-east-1.aws.neon.tech/neondb',
     ssl: { rejectUnauthorized: false }
 });
 
